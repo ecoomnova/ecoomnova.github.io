@@ -1,0 +1,139 @@
+(function(){
+var WA="447862601806";
+function wa(text){return "https://wa.me/"+WA+"?text="+encodeURIComponent(text);}
+
+/* ---------- neon line-art illustrations (used until real product photos are added) ---------- */
+var ICON={
+ controller:'<path d="M40 80 Q40 60 60 60 H140 Q160 60 160 80 L172 132 Q176 152 156 152 Q146 152 138 138 L128 122 H72 L62 138 Q54 152 44 152 Q24 152 28 132 Z"/><path d="M62 92 v24 M50 104 h24"/><circle cx="134" cy="96" r="6"/><circle cx="150" cy="110" r="6"/>',
+ chair:'<path d="M70 20 h60 q10 0 10 10 v80 q0 10 -10 10 h-60 q-10 0 -10 -10 v-80 q0 -10 10 -10z"/><path d="M84 40 h32"/><path d="M55 122 h90 q8 0 8 8 v6 h-106 v-6 q0 -8 8 -8z"/><path d="M48 92 v30 M152 92 v30 M100 136 v28 M60 180 L100 164 L140 180 M100 164 v18"/><circle cx="60" cy="184" r="5"/><circle cx="140" cy="184" r="5"/><circle cx="100" cy="186" r="5"/>',
+ desk:'<path d="M30 30 h140 v86 h-140z"/><path d="M44 100 l30 -30 l20 18 l30 -40 l32 34"/><path d="M100 116 v20 M80 136 h40 M10 150 h180 M24 150 v40 M176 150 v40 M60 143 h60"/>',
+ headset:'<path d="M50 112 V95 a50 50 0 0 1 100 0 V112"/><path d="M38 105 h22 v50 h-22 q-8 0 -8 -8 v-34 q0 -8 8 -8z"/><path d="M162 105 h-22 v50 h22 q8 0 8 -8 v-34 q0 -8 -8 -8z"/><path d="M45 155 q0 25 32 25 h12"/><circle cx="93" cy="180" r="4"/>',
+ earbuds:'<path d="M50 100 h100 q20 0 20 20 v30 q0 25 -25 25 h-90 q-25 0 -25 -25 v-30 q0 -20 20 -20z"/><path d="M30 120 h140"/><circle cx="78" cy="62" r="15"/><circle cx="122" cy="62" r="15"/><path d="M78 77 v18 M122 77 v18"/><circle cx="100" cy="150" r="3"/>',
+ watch:'<path d="M78 18 h44 v42 M78 18 v42 M78 140 v42 h44 v-42"/><path d="M65 60 h70 q12 0 12 12 v56 q0 12 -12 12 h-70 q-12 0 -12 -12 v-56 q0 -12 12 -12z"/><path d="M70 100 h16 l8 -16 l10 32 l8 -16 h18"/><path d="M147 90 h6 v18 h-6"/>',
+ speaker:'<path d="M60 30 h80 q15 0 15 15 v110 q0 15 -15 15 h-80 q-15 0 -15 -15 v-110 q0 -15 15 -15z"/><circle cx="100" cy="85" r="30"/><circle cx="100" cy="85" r="10"/><path d="M82 140 h36 M70 155 h60"/>',
+ phone:'<path d="M70 18 h60 q12 0 12 12 v140 q0 12 -12 12 h-60 q-12 0 -12 -12 v-140 q0 -12 12 -12z"/><path d="M90 30 h20"/><path d="M106 70 l-18 30 h16 l-6 28 l20 -34 h-16 z"/>',
+ scooter:'<circle cx="46" cy="166" r="18"/><circle cx="164" cy="166" r="18"/><path d="M46 158 h96 l22 8"/><path d="M164 166 L146 40 M128 40 h34"/><path d="M28 150 q18 -18 36 0"/><circle cx="149" cy="62" r="4"/>',
+ kidscooter:'<circle cx="42" cy="170" r="12"/><circle cx="134" cy="172" r="12"/><circle cx="158" cy="172" r="12"/><path d="M42 160 h90"/><path d="M146 166 L130 52 M112 52 h36"/>',
+ helmet:'<path d="M30 132 a70 70 0 0 1 140 0 z"/><path d="M60 104 q40 -28 80 0 M74 80 q26 -16 52 0"/><path d="M60 132 q40 44 80 0"/><path d="M160 116 h14"/>'
+};
+function art(icons,c1,c2,wide,grid){
+  var W=wide?1600:400,H=wide?700:300,id="g"+Math.random().toString(36).slice(2,7);
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid slice" role="img">'+
+  '<defs><radialGradient id="'+id+'r" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="'+c1+'" stop-opacity=".35"/><stop offset="1" stop-color="#05050a" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="'+id+'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b14"/><stop offset="1" stop-color="#05050a"/></linearGradient>'+
+  '<linearGradient id="'+id+'s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient>'+
+  '<filter id="'+id+'f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="'+(wide?7:4)+'" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+  '<rect width="'+W+'" height="'+H+'" fill="url(#'+id+'b)"/><rect width="'+W+'" height="'+H+'" fill="url(#'+id+'r)"/>';
+  if(grid){var g='';for(var i=-20;i<=20;i++){g+='<line x1="'+(W/2)+'" y1="'+(H*0.55)+'" x2="'+(W/2+i*W/10)+'" y2="'+H+'"/>';}
+    for(var j=0;j<8;j++){var y=H*0.55+Math.pow(j/8,1.8)*H*0.45;g+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'"/>';}
+    s+='<g stroke="'+c2+'" stroke-opacity=".22" stroke-width="1.2">'+g+'</g>';}
+  var n=icons.length,sc=wide?2.2:1.15,step=wide?380:0,x0=wide?W*0.7-(n-1)*step/2-100*sc:W/2-100*sc,y0=wide?H/2-110*sc+40:H/2-100*sc;
+  for(var k=0;k<n;k++){
+    s+='<g transform="translate('+(x0+k*step)+','+y0+') scale('+sc+')" fill="none" stroke="url(#'+id+'s)" stroke-width="'+(wide?3.2:4)+'" stroke-linecap="round" stroke-linejoin="round" filter="url(#'+id+'f)">'+ICON[icons[k]]+'</g>';
+  }
+  for(var p=0;p<(wide?40:14);p++){s+='<circle cx="'+(Math.random()*W).toFixed(0)+'" cy="'+(Math.random()*H*0.6).toFixed(0)+'" r="'+(Math.random()*1.8+0.4).toFixed(1)+'" fill="'+(p%2?c1:c2)+'" opacity="'+(Math.random()*0.6+0.2).toFixed(2)+'"/>';}
+  return s+'</svg>';
+}
+
+/* ---------- catalogue ---------- */
+var ASK="Ask for price";
+var CATS={
+ furniture:{label:"Furniture",kicker:"Sofas & living room",title:"Comfort that feels like home",
+  text:"Leather recliner sets and big family corner sofas. Delivery in 3–4 days across the UK, Scotland and Ireland.",
+  hero:'<img src="img/furniture-hero.jpg" alt="Brown leather recliner sofa set in a bright living room">',
+  items:[
+   {t:"Roma Recliner Set 3+2 – Grey",p:"£550",d:"3 seater + 2 seater with manual recliner seats, easy-clean leather look. Also in Black and Brown.",img:"img/roma-grey-set.jpg"},
+   {t:"Roma Recliner Set 3+2 – Black",p:"£550",d:"Classic black 3+2 recliner set for a modern living room. Also in Grey and Brown.",img:"img/roma-black-set.jpg"},
+   {t:"Roma Recliner – 3 or 2 Seater",p:"From £300",d:"3 seater £350 • 2 seater £300. Manual recliner seats. Black, Brown or Grey.",img:"img/roma-recliner.jpg"},
+   {t:"Roma Corner Recliner – Black",p:"£580",d:"Big family corner sofa with recliner seats and built-in cup holders.",img:"img/roma-corner-black.jpg"},
+   {t:"Roma Corner Recliner – Grey",p:"£580",d:"Light grey corner recliner with cup holders. Also in Black and Brown.",img:"img/roma-corner-grey.jpg"},
+   {t:"Fabric Corner Sofa 240 × 240 cm",p:"Special offer – ask today's price",ask:true,d:"Plush fabric corner sofa with bolster cushions. Grey, Black, Cream or Mink. Quote code 711.",img:"img/fabric-corner-711.jpg",code:"711"}
+  ]},
+ gaming:{label:"Gaming",kicker:"Gaming gear",title:"Level up your setup",
+  text:"Chairs, desks and accessories for long sessions and better play. Message us for what's in stock today.",
+  hero:art(["chair","controller","headset"],"#c15bff","#00f0ff",true,true),
+  items:[
+   {t:"Gaming Chair",d:"Ergonomic racing-style chair with headrest and lumbar pillows.",icon:"chair"},
+   {t:"RGB Gaming Desk",d:"Wide desk with RGB edge lighting, monitor space and cable tidy.",icon:"desk"},
+   {t:"Wireless Gaming Headset",d:"Over-ear headset with microphone and RGB lights.",icon:"headset"},
+   {t:"Game Controller",d:"Wireless controller for PC and console gaming.",icon:"controller"}
+  ]},
+ electronics:{label:"Electronics",kicker:"Everyday tech",title:"Smart tech for every day",
+  text:"Earbuds, smartwatches, speakers and charging gear. Ask us on WhatsApp for models and prices.",
+  hero:art(["earbuds","watch","speaker"],"#3b9bff","#8fdcff",true,false),
+  items:[
+   {t:"Wireless Earbuds",d:"True wireless earbuds with charging case.",icon:"earbuds"},
+   {t:"Smartwatch",d:"Fitness tracking, notifications and heart-rate display.",icon:"watch"},
+   {t:"Bluetooth Speaker",d:"Portable speaker with rich sound for home or outdoors.",icon:"speaker"},
+   {t:"Phone & Charging",d:"Fast chargers, cables and power banks for your phone.",icon:"phone"}
+  ]},
+ scooties:{label:"Scooties",kicker:"Scooters & rides",title:"Ride your way",
+  text:"Electric scooters, kids' scooters and safety gear.",
+  note:"UK note: privately owned e-scooters can only be ridden on private land, not on public roads or pavements.",
+  hero:art(["scooter","kidscooter","helmet"],"#a6e635","#ff9a4d",true,false),
+  items:[
+   {t:"Electric Scooter",d:"Foldable e-scooter with LED headlight. For private land use in the UK.",icon:"scooter"},
+   {t:"Kids' Scooter",d:"3-wheel kick scooter with light-up wheels.",icon:"kidscooter"},
+   {t:"Helmet & Safety Gear",d:"Lightweight helmet with rear LED light.",icon:"helmet"}
+  ]}
+};
+var COL={gaming:["#c15bff","#00f0ff"],electronics:["#3b9bff","#8fdcff"],scooties:["#a6e635","#ff9a4d"]};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function render(key){
+  var c=CATS[key],h='';
+  h+='<section class="hero"><div class="hero-media">'+c.hero+'</div><div class="hero-text"><span class="kicker">'+esc(c.kicker)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.text)+'</p>'+
+     '<div class="hero-cta"><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi EcoomNova, I'm interested in "+c.label+".")+'">Order on WhatsApp</a><a class="btn alt" href="#items">See items</a></div>'+
+     (c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'</div></section>';
+  h+='<div class="sec-title" id="items"><h2>'+esc(c.label)+'</h2><span>'+c.items.length+' items • message us for stock</span></div><div class="grid">';
+  c.items.forEach(function(it,i){
+    var media=it.img?'<img loading="lazy" src="'+it.img+'" alt="'+esc(it.t)+'">':art([it.icon],COL[key][0],COL[key][1],false,key==="gaming");
+    var price=it.p?it.p:ASK,ask=it.ask||!it.p;
+    var msg="Hi EcoomNova, I'm interested in: "+it.t+(it.code?" (code "+it.code+")":"")+". Is it available?";
+    h+='<article class="card" style="animation-delay:'+(i*0.08)+'s"><div class="card-media">'+media+'</div><div class="card-body"><h3>'+esc(it.t)+'</h3><span class="price'+(ask?' ask':'')+'">'+esc(price)+'</span><p>'+esc(it.d)+'</p><a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'">Order on WhatsApp</a></div></article>';
+  });
+  return h+'</div>';
+}
+var view=document.getElementById('view'),cur=null;
+function show(key,first){
+  if(!CATS[key])key="furniture";
+  if(key===cur)return;
+  cur=key;
+  document.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.tab===key;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);if(on&&t.scrollIntoView&&!first)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
+  document.title="EcoomNova – "+CATS[key].label;
+  var sel=document.querySelector('#qq select');if(sel)sel.value=CATS[key].label;
+  if(first){document.body.dataset.cat=key;view.innerHTML=render(key);return;}
+  view.classList.add('out');
+  setTimeout(function(){document.body.dataset.cat=key;view.innerHTML=render(key);window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(function(){view.classList.remove('out');});},300);
+}
+function fromHash(first){var k=(location.hash||'').slice(1);if(k==='items')return;show(CATS[k]?k:(cur||'furniture'),first);}
+window.addEventListener('hashchange',function(){fromHash(false);});
+fromHash(true);
+document.getElementById('y').textContent=new Date().getFullYear();
+
+/* ---------- quick query ---------- */
+var modal=document.getElementById('modal');
+function openQ(){modal.hidden=false;setTimeout(function(){var t=modal.querySelector('textarea');t&&t.focus();},50);}
+function closeQ(){modal.hidden=true;}
+document.querySelectorAll('[data-open-query]').forEach(function(b){b.addEventListener('click',openQ);});
+modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))closeQ();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeQ();});
+document.getElementById('qq').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,name=f.name.value.trim(),cat=f.cat.value,msg=f.msg.value.trim();
+  var text="Hi EcoomNova"+(name?", I'm "+name:"")+". Query about "+cat+": "+msg;
+  window.open(wa(text),'_blank','noopener');closeQ();f.reset();
+});
+
+/* ---------- helper robot: pops up at a random spot now and then ---------- */
+var robot=document.getElementById('robot'),bubble=document.getElementById('bubble');
+var LINES={furniture:["Looking for a sofa? 🛋️","Want today's price? Ask me!"],gaming:["Ready to level up? 🎮","Need a gaming chair? Ask me!"],electronics:["Need new earbuds? 🎧","Ask me about gadgets!"],scooties:["Looking for a scooter? 🛴","Ask me about helmets!"],all:["Need help? Ask me!","Got a question? Tap me!","Quick reply on WhatsApp 💬"]};
+function pop(){
+  if(!modal.hidden){return setTimeout(pop,8000);}
+  var vw=window.innerWidth,min=vw<600?20:15,max=vw<600?55:75;
+  robot.style.left=(min+Math.random()*(max-min))+'%';
+  var pool=(LINES[cur]||[]).concat(LINES.all);bubble.textContent=pool[Math.floor(Math.random()*pool.length)];
+  robot.classList.add('show');
+  setTimeout(function(){robot.classList.remove('show');setTimeout(pop,18000+Math.random()*22000);},6500);
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(pop,3500);}
+})();
