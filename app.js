@@ -49,8 +49,8 @@ var CATS={
    {t:"Roma Corner Recliner – Grey",p:"£580",d:"Light grey corner recliner with cup holders. Also in Black and Brown.",img:"img/roma-corner-grey.jpg"},
    {t:"Fabric Corner Sofa 240 × 240 cm",p:"Special offer – ask today's price",ask:true,d:"Plush fabric corner sofa with bolster cushions. Grey, Black, Cream or Mink. Quote code 711.",img:"img/fabric-corner-711.jpg",code:"711"}
   ]},
- gaming:{label:"Gaming",kicker:"Gaming gear",title:"Level up your setup",
-  text:"Chairs, desks and accessories for long sessions and better play. Message us for what's in stock today.",
+ gaming:{label:"Gaming",kicker:"Minto Studio games",title:"Play. Create. Level up.",
+  text:"Explore our mobile games, the game development services we offer, and our games privacy policy.",
   hero:'<img src="https://images.unsplash.com/photo-1775410631936-7de96322df0b?w=1600&h=800&fit=crop&auto=format&q=75" alt="Gaming setup with RGB lights">',
   items:[
    {t:"Gaming Chair",d:"Ergonomic racing-style chair with headrest and lumbar pillows.",img:"https://images.unsplash.com/photo-1770194993269-2521ad916c23?w=800&h=600&fit=crop&auto=format&q=75"},
@@ -58,7 +58,7 @@ var CATS={
    {t:"Gaming Headset",d:"Over-ear gaming headset with microphone for clear team chat.",img:"https://images.unsplash.com/photo-1610041321327-b794c052db27?w=800&h=600&fit=crop&auto=format&q=75"},
    {t:"Game Controller",d:"Wireless controller for PC and console gaming.",img:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800&h=600&fit=crop&auto=format&q=75"}
   ],
-  subs:[["gear","🎧 Gaming Gear"],["games","🕹️ Our Games"],["services","🛠️ Services"],["privacy","🔒 Privacy"]],
+  subs:[["games","🕹️ Our Games"],["services","🛠️ Services"],["privacy","🔒 Privacy"]],
   games:[
    {g:"Driving & Parking",t:"Prado Car Games: Modern Parking",d:"Master precise 4x4 SUV parking challenges and sharpen your driving skills across demanding courses.",img:"img/games/prado-car-games.webp"},
    {g:"Police Action",t:"Police Chase Games: Crime City",d:"Patrol a crime-filled city, chase suspects, and complete high-energy missions in police cars and stunt bikes.",img:"img/games/police-chase-games.webp"},
@@ -135,12 +135,12 @@ function subBody(c,sub){
       '<p>Privacy contact: <a href="mailto:'+EMAIL+'">'+EMAIL+'</a></p>'+
       '<div class="hero-cta"><a class="btn alt" href="games-privacy.html">Read the full games privacy policy</a><a class="btn alt" href="privacy.html">Shop privacy</a></div></div></div>';
   }
-  return '<div class="sec-title"><h2>Gaming gear</h2><span>'+c.items.length+' items • message us for stock</span></div>'+itemCards("gaming",c.items);
+  return subBody(c,"games");
 }
 function render(key,sub){
   var c=CATS[key],h='';
   h+='<section class="hero"><div class="hero-media">'+c.hero+'</div><div class="hero-text"><span class="kicker">'+esc(c.kicker)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.text)+'</p>'+
-     '<div class="hero-cta"><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi EcoomNova, I'm interested in "+c.label+".")+'">Order on WhatsApp</a><a class="btn alt" href="#'+key+(c.subs?'/'+(sub||'gear'):'')+'" data-jump>See items</a></div>'+
+     '<div class="hero-cta"><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi EcoomNova, I'm interested in "+c.label+".")+'">'+(c.subs?'Contact us':'Order on WhatsApp')+'</a><a class="btn alt" href="#'+key+(c.subs?'/'+(sub||c.subs[0][0]):'')+'" data-jump>'+(c.subs?'See games':'See items')+'</a></div>'+
      (c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'</div></section>';
   if(c.subs){
     sub=sub||c.subs[0][0];
@@ -196,7 +196,7 @@ document.getElementById('qq').addEventListener('submit',function(e){
 
 /* ---------- helper robot: pops up at a random spot now and then ---------- */
 var robot=document.getElementById('robot'),bubble=document.getElementById('bubble');
-var LINES={furniture:["Looking for a sofa? 🛋️","Want today's price? Ask me!"],gaming:["Ready to level up? 🎮","Need a gaming chair? Ask me!"],electronics:["Need new earbuds? 🎧","Ask me about gadgets!"],scooties:["Looking for a scooter? 🛴","Ask me about helmets!"],all:["Need help? Ask me!","Got a question? Tap me!","Quick reply on WhatsApp 💬"]};
+var LINES={furniture:["Looking for a sofa? 🛋️","Want today's price? Ask me!"],gaming:["Ready to level up? 🎮","Ask me about our games!"],electronics:["Need new earbuds? 🎧","Ask me about gadgets!"],scooties:["Looking for a scooter? 🛴","Ask me about helmets!"],all:["Need help? Ask me!","Got a question? Tap me!","Quick reply on WhatsApp 💬"]};
 function pop(){
   if(!modal.hidden){return setTimeout(pop,8000);}
   var vw=window.innerWidth,min=vw<600?20:15,max=vw<600?55:75;
