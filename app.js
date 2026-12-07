@@ -57,6 +57,28 @@ var CATS={
    {t:"Gaming Desk",d:"Wide gaming desk with room for monitors, PC and accessories.",img:"https://images.unsplash.com/photo-1636487658609-28282bb5a3a0?w=800&h=600&fit=crop&auto=format&q=75"},
    {t:"Gaming Headset",d:"Over-ear gaming headset with microphone for clear team chat.",img:"https://images.unsplash.com/photo-1610041321327-b794c052db27?w=800&h=600&fit=crop&auto=format&q=75"},
    {t:"Game Controller",d:"Wireless controller for PC and console gaming.",img:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800&h=600&fit=crop&auto=format&q=75"}
+  ],
+  subs:[["gear","🎧 Gaming Gear"],["games","🕹️ Our Games"],["services","🛠️ Services"],["privacy","🔒 Privacy"]],
+  games:[
+   {g:"Driving & Parking",t:"Prado Car Games: Modern Parking",d:"Master precise 4x4 SUV parking challenges and sharpen your driving skills across demanding courses.",img:"img/games/prado-car-games.webp"},
+   {g:"Police Action",t:"Police Chase Games: Crime City",d:"Patrol a crime-filled city, chase suspects, and complete high-energy missions in police cars and stunt bikes.",img:"img/games/police-chase-games.webp"},
+   {g:"Casual",t:"Smash Cracker Relief Game",d:"Take a satisfying, stress-relieving break by smashing crackers in quick, playful sessions.",img:"img/games/smash-cracker-relief.webp"},
+   {g:"Platformer",t:"Happy Jelly Jump 3D Game",d:"Jump between colorful platforms, collect fruit jellies, and avoid obstacles across lively challenges.",img:"img/games/happy-jelly-jump.webp"}
+  ],
+  services:[
+   ["Game Design","Systems design, level architecture, narrative structure, and player psychology — the invisible scaffolding of great play."],
+   ["Art & Animation","From hand-painted environments to stylized 3D characters. We craft visual identities that feel unmistakably ours."],
+   ["Engineering","Custom tooling, performant engines, and rock-solid netcode. We build the tech that makes the magic reliable."],
+   ["Audio & Music","Adaptive soundscapes and original scores composed in-house. Sound is half the experience."],
+   ["Production","Agile pipelines, milestone planning, and publishing partnerships that respect creative vision."],
+   ["Live Operations","Post-launch support, seasonal content, and community stewardship. The game lives beyond launch day."]
+  ],
+  process:[
+   ["Concept","We prototype fast, fail fast, and chase the feeling. If the core loop isn't fun in a gray box, it won't be fun in final art."],
+   ["Pre-Production","Vertical slice. Art direction locked. Technical risks resolved. We know what we're building before we commit to building it."],
+   ["Production","Bi-weekly playtests, internal reviews, and a culture of honest feedback. The team plays the game — constantly."],
+   ["Polish & Launch","The last 10% is 90% of the work. We ship when it's ready — and we ship it right."],
+   ["Live & Evolve","Community-first post-launch. Patches, content, and listening. The conversation doesn't end at release."]
   ]},
  electronics:{label:"Electronics",kicker:"Everyday tech",title:"Smart tech for every day",
   text:"Earbuds, smartwatches, speakers and charging gear. Ask us on WhatsApp for models and prices.",
@@ -80,13 +102,10 @@ var CATS={
 var COL={gaming:["#c15bff","#00f0ff"],electronics:["#3b9bff","#8fdcff"],scooties:["#a6e635","#ff9a4d"]};
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function render(key){
-  var c=CATS[key],h='';
-  h+='<section class="hero"><div class="hero-media">'+c.hero+'</div><div class="hero-text"><span class="kicker">'+esc(c.kicker)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.text)+'</p>'+
-     '<div class="hero-cta"><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi EcoomNova, I'm interested in "+c.label+".")+'">Order on WhatsApp</a><a class="btn alt" href="#items">See items</a></div>'+
-     (c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'</div></section>';
-  h+='<div class="sec-title" id="items"><h2>'+esc(c.label)+'</h2><span>'+c.items.length+' items • message us for stock</span></div><div class="grid">';
-  c.items.forEach(function(it,i){
+var EMAIL="mintofun18@gmail.com";
+function itemCards(key,items){
+  var h='<div class="grid">';
+  items.forEach(function(it,i){
     var media=it.img?'<img loading="lazy" src="'+it.img+'" alt="'+esc(it.t)+'">':art([it.icon],COL[key][0],COL[key][1],false,key==="gaming");
     var price=it.p?it.p:ASK,ask=it.ask||!it.p;
     var msg="Hi EcoomNova, I'm interested in: "+it.t+(it.code?" (code "+it.code+")":"")+". Is it available?";
@@ -94,20 +113,71 @@ function render(key){
   });
   return h+'</div>';
 }
-var view=document.getElementById('view'),cur=null;
-function show(key,first){
-  if(!CATS[key])key="furniture";
-  if(key===cur)return;
-  cur=key;
-  document.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.tab===key;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);if(on&&t.scrollIntoView&&!first)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
-  document.title="EcoomNova – "+CATS[key].label;
-  var sel=document.querySelector('#qq select');if(sel)sel.value=CATS[key].label;
-  if(first){document.body.dataset.cat=key;view.innerHTML=render(key);return;}
-  view.classList.add('out');
-  setTimeout(function(){document.body.dataset.cat=key;view.innerHTML=render(key);window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(function(){view.classList.remove('out');});},300);
+function subBody(c,sub){
+  if(sub==="games"){
+    var h='<div class="sec-title"><h2>Games we\'re proud of</h2><span>By Minto Studio</span></div><div class="grid games">';
+    c.games.forEach(function(g,i){
+      h+='<article class="card" style="animation-delay:'+(i*0.08)+'s"><div class="card-media"><img loading="lazy" src="'+g.img+'" alt="'+esc(g.t)+'"></div><div class="card-body"><span class="genre">'+esc(g.g)+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p><a class="btn alt" href="mailto:'+EMAIL+'?subject='+encodeURIComponent(g.t)+'">Ask about this game</a></div></article>';
+    });
+    return h+'</div>';
+  }
+  if(sub==="services"){
+    var h='<div class="sec-title"><h2>What we do</h2><span>Capabilities across the full pipeline</span></div><div class="grid svc">';
+    c.services.forEach(function(x,i){h+='<article class="card svc-card" style="animation-delay:'+(i*0.06)+'s"><div class="card-body"><b class="num">0'+(i+1)+'</b><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></article>';});
+    h+='</div><div class="sec-title"><h2>How we work</h2><span>From spark to ship</span></div><ol class="steps">';
+    c.process.forEach(function(x,i){h+='<li><b>0'+(i+1)+'</b><div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div></li>';});
+    h+='</ol><div class="cta-band"><div><h3>Have a project in mind?</h3><p>Publishing partnerships, game development or just want to say hi — we\'d love to hear from you.</p></div><div class="hero-cta"><a class="btn" href="mailto:'+EMAIL+'">Email '+EMAIL+'</a><a class="btn alt" target="_blank" rel="noopener" href="'+wa("Hi, I have a game project in mind.")+'">WhatsApp</a></div></div>';
+    return h;
+  }
+  if(sub==="privacy"){
+    return '<div class="sec-title"><h2>Games privacy</h2><span>Minto Studio games</span></div><div class="card privacy-card" style="animation-delay:0s"><div class="card-body">'+
+      '<p>Minto Studio respects your privacy. Our games may process details you choose to share (such as a support request) and technical information like device model, OS and app version, crash reports and gameplay data. We use it to run and improve our games, give support and meet legal duties. Some games use third-party tools for ads, analytics and crash reports, and we ask for tracking permission where the platform requires it. We don\'t sell personal information.</p>'+
+      '<p>Privacy contact: <a href="mailto:'+EMAIL+'">'+EMAIL+'</a></p>'+
+      '<div class="hero-cta"><a class="btn alt" href="games-privacy.html">Read the full games privacy policy</a><a class="btn alt" href="privacy.html">Shop privacy</a></div></div></div>';
+  }
+  return '<div class="sec-title"><h2>Gaming gear</h2><span>'+c.items.length+' items • message us for stock</span></div>'+itemCards("gaming",c.items);
 }
-function fromHash(first){var k=(location.hash||'').slice(1);if(k==='items')return;show(CATS[k]?k:(cur||'furniture'),first);}
+function render(key,sub){
+  var c=CATS[key],h='';
+  h+='<section class="hero"><div class="hero-media">'+c.hero+'</div><div class="hero-text"><span class="kicker">'+esc(c.kicker)+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.text)+'</p>'+
+     '<div class="hero-cta"><a class="btn" target="_blank" rel="noopener" href="'+wa("Hi EcoomNova, I'm interested in "+c.label+".")+'">Order on WhatsApp</a><a class="btn alt" href="#'+key+(c.subs?'/'+(sub||'gear'):'')+'" data-jump>See items</a></div>'+
+     (c.note?'<p class="note">'+esc(c.note)+'</p>':'')+'</div></section>';
+  if(c.subs){
+    sub=sub||c.subs[0][0];
+    h+='<nav class="subtabs" id="items" aria-label="Gaming sections">';
+    c.subs.forEach(function(s){h+='<a class="subtab'+(s[0]===sub?' active':'')+'" href="#'+key+'/'+s[0]+'">'+s[1]+'</a>';});
+    return h+'</nav><div id="subview">'+subBody(c,sub)+'</div>';
+  }
+  return h+'<div class="sec-title" id="items"><h2>'+esc(c.label)+'</h2><span>'+c.items.length+' items • message us for stock</span></div>'+itemCards(key,c.items);
+}
+var view=document.getElementById('view'),cur=null,curSub=null;
+function show(key,sub,first){
+  if(!CATS[key])key="furniture";
+  var c=CATS[key];
+  if(c.subs){if(!c.subs.some(function(s){return s[0]===sub;}))sub=c.subs[0][0];}else sub=null;
+  if(key===cur&&sub===curSub)return;
+  if(key===cur&&c.subs){ // same tab, switch sub-section
+    curSub=sub;
+    document.querySelectorAll('.subtab').forEach(function(t){t.classList.toggle('active',t.getAttribute('href')==='#'+key+'/'+sub);});
+    var sv=document.getElementById('subview');sv.classList.add('out');
+    setTimeout(function(){sv.innerHTML=subBody(c,sub);requestAnimationFrame(function(){sv.classList.remove('out');});},250);
+    return;
+  }
+  cur=key;curSub=sub;
+  document.querySelectorAll('.tab').forEach(function(t){var on=t.dataset.tab===key;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);if(on&&t.scrollIntoView&&!first)t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
+  document.title="EcoomNova – "+c.label;
+  var sel=document.querySelector('#qq select');if(sel)sel.value=c.label;
+  if(first){document.body.dataset.cat=key;view.innerHTML=render(key,sub);return;}
+  view.classList.add('out');
+  setTimeout(function(){document.body.dataset.cat=key;view.innerHTML=render(key,sub);window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(function(){view.classList.remove('out');});},300);
+}
+function fromHash(first){
+  var h=(location.hash||'').slice(1);
+  if(h==='items'){var it=document.getElementById('items');it&&it.scrollIntoView({behavior:'smooth'});return;}
+  var p=h.split('/');show(CATS[p[0]]?p[0]:(cur||'furniture'),p[1]||null,first);
+}
 window.addEventListener('hashchange',function(){fromHash(false);});
+view.addEventListener('click',function(e){var a=e.target.closest('[data-jump]');if(a){setTimeout(function(){var it=document.getElementById('items');it&&it.scrollIntoView({behavior:'smooth'});},350);}});
 fromHash(true);
 document.getElementById('y').textContent=new Date().getFullYear();
 
