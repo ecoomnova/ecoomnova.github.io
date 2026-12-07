@@ -51,30 +51,30 @@ var CATS={
   ]},
  gaming:{label:"Gaming",kicker:"Gaming gear",title:"Level up your setup",
   text:"Chairs, desks and accessories for long sessions and better play. Message us for what's in stock today.",
-  hero:art(["chair","controller","headset"],"#c15bff","#00f0ff",true,true),
+  hero:'<img src="https://images.unsplash.com/photo-1775410631936-7de96322df0b?w=1600&h=800&fit=crop&auto=format&q=75" alt="Gaming setup with RGB lights">',
   items:[
-   {t:"Gaming Chair",d:"Ergonomic racing-style chair with headrest and lumbar pillows.",icon:"chair"},
-   {t:"RGB Gaming Desk",d:"Wide desk with RGB edge lighting, monitor space and cable tidy.",icon:"desk"},
-   {t:"Wireless Gaming Headset",d:"Over-ear headset with microphone and RGB lights.",icon:"headset"},
-   {t:"Game Controller",d:"Wireless controller for PC and console gaming.",icon:"controller"}
+   {t:"Gaming Chair",d:"Ergonomic racing-style chair with headrest and lumbar pillows.",img:"https://images.unsplash.com/photo-1770194993269-2521ad916c23?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Gaming Desk",d:"Wide gaming desk with room for monitors, PC and accessories.",img:"https://images.unsplash.com/photo-1636487658609-28282bb5a3a0?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Gaming Headset",d:"Over-ear gaming headset with microphone for clear team chat.",img:"https://images.unsplash.com/photo-1610041321327-b794c052db27?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Game Controller",d:"Wireless controller for PC and console gaming.",img:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800&h=600&fit=crop&auto=format&q=75"}
   ]},
  electronics:{label:"Electronics",kicker:"Everyday tech",title:"Smart tech for every day",
   text:"Earbuds, smartwatches, speakers and charging gear. Ask us on WhatsApp for models and prices.",
-  hero:art(["earbuds","watch","speaker"],"#3b9bff","#8fdcff",true,false),
+  hero:'<img src="https://images.unsplash.com/photo-1615655406736-b37c4fabf923?w=1600&h=800&fit=crop&auto=format&q=75" alt="Phone, controller and gadgets on a dark table">',
   items:[
-   {t:"Wireless Earbuds",d:"True wireless earbuds with charging case.",icon:"earbuds"},
-   {t:"Smartwatch",d:"Fitness tracking, notifications and heart-rate display.",icon:"watch"},
-   {t:"Bluetooth Speaker",d:"Portable speaker with rich sound for home or outdoors.",icon:"speaker"},
-   {t:"Phone & Charging",d:"Fast chargers, cables and power banks for your phone.",icon:"phone"}
+   {t:"Wireless Earbuds",d:"True wireless earbuds with charging case.",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Smartwatch",d:"Fitness tracking, notifications and heart-rate display.",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Bluetooth Speaker",d:"Portable speaker with colourful lights, for home or outdoors.",img:"https://images.unsplash.com/photo-1589003077984-894e133dabab?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Phone & Charging",d:"Fast chargers, cables and power banks for your phone.",img:"https://images.unsplash.com/photo-1760708825913-65a50b3dc39b?w=800&h=600&fit=crop&auto=format&q=75"}
   ]},
  scooties:{label:"Scooties",kicker:"Scooters & rides",title:"Ride your way",
   text:"Electric scooters, kids' scooters and safety gear.",
   note:"UK note: privately owned e-scooters can only be ridden on private land, not on public roads or pavements.",
-  hero:art(["scooter","kidscooter","helmet"],"#a6e635","#ff9a4d",true,false),
+  hero:'<img src="https://images.unsplash.com/photo-1760386128692-81476422e599?w=1600&h=800&fit=crop&auto=format&q=75" alt="Electric scooter parked on a street">',
   items:[
-   {t:"Electric Scooter",d:"Foldable e-scooter with LED headlight. For private land use in the UK.",icon:"scooter"},
-   {t:"Kids' Scooter",d:"3-wheel kick scooter with light-up wheels.",icon:"kidscooter"},
-   {t:"Helmet & Safety Gear",d:"Lightweight helmet with rear LED light.",icon:"helmet"}
+   {t:"Electric Scooter",d:"Foldable electric scooter. In the UK, for use on private land only.",img:"https://images.unsplash.com/photo-1597260491619-bab87197869f?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Kids' Scooter",d:"Easy-to-ride kick scooter for kids.",img:"https://images.unsplash.com/photo-1494886306776-1f68f55caffb?w=800&h=600&fit=crop&auto=format&q=75"},
+   {t:"Helmet & Safety Gear",d:"Lightweight helmet for scooter and bike rides.",img:"https://images.unsplash.com/photo-1596731530340-64945278d9f6?w=800&h=600&fit=crop&auto=format&q=75"}
   ]}
 };
 var COL={gaming:["#c15bff","#00f0ff"],electronics:["#3b9bff","#8fdcff"],scooties:["#a6e635","#ff9a4d"]};
