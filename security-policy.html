@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecomforce Tech – Information Security and Data Protection Policy</title>
+<style>body{margin:0;font:16px/1.65 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d1d1f;background:#fff}main{max-width:760px;margin:0 auto;padding:40px 22px 60px}h1{font-size:28px;margin:4px 0 6px}h2{font-size:19px;margin:28px 0 8px}.kicker{color:#a07a2c;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em}a{color:#a07a2c}footer{border-top:1px solid #e5e5e5;color:#666;font-size:14px;text-align:center;padding:20px}.sign{margin-top:36px;border-top:1px solid #ddd;padding-top:16px}</style>
+</head>
+<body>
+<main>
+<span class="kicker">Ecomforce Tech</span>
+<h1>Information Security and Data Protection Policy</h1>
+<p>Owner: ECOMFORCE.CO.UK LTD (company number 17094419), 128 City Road, London, EC1V 2NX, United Kingdom.<br>
+Version 1.0 · Adopted: 9 December 2026 · Next review: December 2027 · Contact: <a href="mailto:tools@ecomforce.co.uk">tools@ecomforce.co.uk</a></p>
+<p>This policy covers the Ecomforce Tech seller software (desktop app, Ecomforce Boss mobile app and the server that supports them) and everyone who works on it: directors, staff and contractors. Everyone must read it and follow it.</p>
+
+<h2>1. Our security programme</h2>
+<p>The director is responsible for security and data protection. We keep customer data in as few places as possible: only in our UK cloud database (Supabase, hosted on Amazon Web Services in London). Customer data is never kept on personal devices, USB drives or office networks. This policy is reviewed every 12 months and after any security incident.</p>
+
+<h2>2. Daily security baseline</h2>
+<ul>
+<li>Computers lock the screen after 5 minutes and need a password to unlock.</li>
+<li>Passwords are at least 12 characters, unique for each service, and kept in a password manager.</li>
+<li>2-step login (multi-factor authentication) is on for every work account: Supabase, GitHub, Google, TikTok Shop Partner Center and email.</li>
+<li>Built-in anti-virus is on and kept updated (macOS XProtect and Gatekeeper, Microsoft Defender). Operating system updates install automatically.</li>
+<li>Clear desk and screen: no passwords, keys or customer data on paper or left open on screen.</li>
+</ul>
+
+<h2>3. Access control (least privilege)</h2>
+<ul>
+<li>People get only the access they need for their job, and it is removed the same day they leave.</li>
+<li>Server secret keys and marketplace app secrets are held only by the director, and only on the server. They are never put in the desktop or mobile app or in source code.</li>
+<li>In the product, Row Level Security on every database table keeps each seller company's data apart. Inside a company, each employee sees only the stores their boss assigns to them.</li>
+</ul>
+
+<h2>4. Data classification and encryption</h2>
+<ul>
+<li><b>Confidential:</b> marketplace access tokens, app secrets, buyer names and addresses. These stay on the server, are never logged, and are deleted when no longer needed.</li>
+<li><b>Internal:</b> seller account details, orders, listings and usage counts.</li>
+<li><b>Public:</b> website and marketing text.</li>
+<li>All data is encrypted in transit (HTTPS, TLS 1.2 or higher) and at rest (AES-256, provided by Supabase).</li>
+</ul>
+
+<h2>5. Incident response</h2>
+<ul>
+<li>Anyone who suspects a security problem reports it at once to the director at <a href="mailto:tools@ecomforce.co.uk">tools@ecomforce.co.uk</a>.</li>
+<li>The director contains the problem first: revoke keys and tokens, block access, and save the logs.</li>
+<li>Within 24 hours of a confirmed or likely breach involving TikTok Shop data, we tell TikTok Shop (Partner Center ticket and email) and the affected sellers. Where UK GDPR requires it, we tell the Information Commissioner's Office within 72 hours.</li>
+<li>After every incident we write down what happened, the cause and the fix, and update this policy.</li>
+</ul>
+
+<h2>6. Vulnerability and threat management</h2>
+<ul>
+<li>Every month we update software dependencies (npm, Rust crates, Flutter packages) and apply security fixes.</li>
+<li>Critical security fixes are applied within 7 days.</li>
+<li>We check the Supabase security and performance advisors every month, and after every database change.</li>
+<li>New code is reviewed before release, with attention to access rules and the handling of secrets.</li>
+</ul>
+
+<h2>7. Personal data protection</h2>
+<ul>
+<li>We follow UK GDPR and the Data Protection Act 2018. We collect only what the service needs, and use buyer data only to show and ship the seller's own orders.</li>
+<li>Requests to see, correct or delete data are answered within 30 days. We help sellers and TikTok Shop with these requests.</li>
+<li>When a seller disconnects a shop or cancels, its marketplace tokens are deleted at once, and its order and buyer data within 30 days. Billing records are kept only as long as UK law requires.</li>
+<li>We do not sell, rent or share personal data for marketing. Our service providers (Supabase for the database, Stripe for payments) handle data only to run the service.</li>
+</ul>
+
+<div class="sign">
+<p>Approved for ECOMFORCE.CO.UK LTD by: ______________________ (Director) &nbsp; Date: ____________</p>
+</div>
+</main>
+<footer>© 2026 ECOMFORCE.CO.UK LTD · Company number 17094419 · <a href="https://ecomforce.co.uk">ecomforce.co.uk</a></footer>
+</body>
+</html>
