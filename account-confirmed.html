@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ecomforce Tech – Email confirmed</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1115;color:#eef0f4}.box{max-width:460px;margin:24px;padding:32px;border-radius:16px;background:#181b22;border:1px solid #2a2f3a;text-align:center}.icon{font-size:48px}h1{font-size:22px;margin:8px 0}p{color:#b8bdc8}.gold{color:#d6b25e}small{color:#7d8392}</style>
+</head>
+<body>
+<div class="box">
+  <div class="icon" id="icon">✅</div>
+  <h1 id="title">Email confirmed</h1>
+  <p id="text">Your Ecomforce Tech account is ready. Go back to the Ecomforce Tech app and press <b>Log in</b> with your email and password.</p>
+  <small>Ecomforce <span class="gold">Tech</span> · ECOMFORCE.CO.UK LTD</small>
+</div>
+<script>
+// The confirm link may carry a login key in the address (after #). This page
+// never uses or sends it; it is removed from the address bar at once.
+var h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+var err = h.get("error_description") || q.get("error_description");
+if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+if (err) {
+  document.getElementById("icon").textContent = "⚠️";
+  document.getElementById("title").textContent = "Link not valid";
+  document.getElementById("text").textContent = /expired|invalid/i.test(err)
+    ? "This confirm link is too old or was already used. If you can log in to the app, you are already confirmed. If not, sign up again in the app to get a new email."
+    : "We could not confirm this email. Please try again from the app, or email tools@ecomforce.co.uk.";
+}
+</script>
+</body>
+</html>
